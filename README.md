@@ -112,6 +112,7 @@ The script sends browser and behaviour data to CleanTalk for the single purpose 
 
 ## Links
 
+- [Tutorial: Next.js contact form without spam](https://blog.cleantalk.org/nextjs-contact-form-spam/)
 - [Bot Detector](https://cleantalk.org/help/bot-detector)
 - [Anti-Spam API docs](https://cleantalk.org/help/api-check-message)
 - [cleantalk-antispam for Node.js](https://www.npmjs.com/package/cleantalk-antispam)
