@@ -1,0 +1,52 @@
+{
+  "name": "cleantalk-bot-detector",
+  "version": "0.1.0",
+  "description": "CleanTalk Bot Detector for React, Next.js, Vue and plain JavaScript: load the behaviour-analysis script, read the event token and pass it to your server-side spam check. No CAPTCHA for visitors.",
+  "license": "MIT",
+  "homepage": "https://cleantalk.org/bot-detection-api?utm_source=npm&utm_medium=package&utm_campaign=bot-detector-js",
+  "keywords": [
+    "cleantalk",
+    "bot detection",
+    "bot-detector",
+    "anti-spam",
+    "antispam",
+    "spam protection",
+    "form spam",
+    "captcha alternative",
+    "recaptcha alternative",
+    "react",
+    "nextjs",
+    "vue",
+    "typescript"
+  ],
+  "author": { "name": "CleanTalk", "email": "plugins@cleantalk.org" },
+  "repository": { "type": "git", "url": "git+https://github.com/CleanTalk/bot-detector-js.git" },
+  "bugs": { "url": "https://github.com/CleanTalk/bot-detector-js/issues" },
+  "engines": { "node": ">=18" },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js", "require": "./dist/react.cjs" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts src/react.ts --format esm,cjs --dts --clean --target es2020 --external react --no-splitting",
+    "test": "npm run build && node --test test/index.test.mjs",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm run build"
+  },
+  "publishConfig": { "access": "public", "provenance": true },
+  "peerDependencies": { "react": ">=16.8" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "react": "^18.3.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  }
+}
